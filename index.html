@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="jv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinau Basa Jawa Interaktif</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js"></script>
+
+    <!-- Chosen Palette: Warm Neutrals with Playful Accents -->
+    <!-- Application Structure Plan: The application is structured into three main thematic sections: "Maca Wacan" (Reading), "Sinau Tembung" (Learning Vocabulary), and "Gladhen" (Practice). This non-linear structure, supported by a sticky navigation bar, allows young learners to freely jump between understanding concepts, learning the vocabulary, and applying their knowledge in an interactive exercise. This design is chosen over a linear slide format to encourage exploration and repetition, which is key for a 2nd-grade audience. The user flow is Read -> Learn -> Practice, but can be accessed in any order. -->
+    <!-- Visualization & Content Choices: 
+        1. Reading Comprehension (Slide 2) -> Goal: Inform/Test -> Method: Collapsible Q&A sections (HTML/JS) -> Interaction: Users click on a question to reveal the answer, creating a simple, engaging discovery mechanic. Justification: More interactive than a static list.
+        2. Vocabulary Levels (Slides 3, 4, 5) -> Goal: Organize/Compare -> Method: Styled content cards (HTML/Tailwind) arranged in a grid. -> Interaction: All levels are visible for easy comparison, combining definitions and examples from multiple slides into one cohesive learning zone. Justification: Consolidates related information and aids comparison.
+        3. Sentence Conversion (Slide 6) -> Goal: Apply/Engage -> Method: Interactive quiz with text inputs (HTML/JS). -> Interaction: Users type the Krama Alus form of a word and click a button to get immediate, colorful feedback (correct/incorrect). Justification: Active participation and instant feedback are highly effective for reinforcing learning in young children.
+    -->
+    <!-- CONFIRMATION: NO SVG graphics used. NO Mermaid JS used. -->
+     </head>
+<body class="antialiased">
+
+    <header class="bg-amber-500 text-white text-center py-8 shadow-lg">
+        <h1 class="text-3xl md:text-5xl font-bold">🎉 Sinau Basa Jawa 🎉</h1>
+        <p class="mt-2 text-lg md:text-xl">Ayo sinau maca lan mbedakake basa ngoko lan krama!</p>
+    </header>
+
+    <nav class="sticky top-0 bg-white/80 backdrop-blur-sm shadow-md py-4 z-10">
+        <div class="container mx-auto flex justify-center items-center space-x-2 md:space-x-6 px-4">
+            <button onclick="scrollToSection('wacan')" class="btn-nav bg-sky-500 text-white font-semibold py-2 px-4 rounded-full text-sm md:text-base">📖 Maca Wacan</button>
+            <button onclick="scrollToSection('tembung')" class="btn-nav bg-teal-500 text-white font-semibold py-2 px-4 rounded-full text-sm md:text-base">📚 Sinau Tembung</button>
+            <button onclick="scrollToSection('gladhen')" class="btn-nav bg-rose-500 text-white font-semibold py-2 px-4 rounded-full text-sm md:text-base">✏️ Gladhen</button>
+        </div>
+    </nav>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="wacan" class="mb-12 scroll-mt-24">
+            <h2 class="text-3xl font-bold text-sky-700 mb-4 text-center">📖 Maca Wacan</h2>
+            <div class="card bg-white p-6 rounded-xl border border-sky-200">
+                <p class="text-center mb-6 text-lg bg-sky-50 p-4 rounded-lg">Ayo padha diwaca bareng-bareng teks ing ngisor iki!</p>
+                <div class="bg-gray-100 p-8 rounded-2xl shadow-inner leading-relaxed border-2 border-dashed border-gray-300">
+                    <h3 class="font-bold text-xl mb-4 text-gray-800 text-center">Pengalaman Sepisanan menyang Dufan</h3>
+                    <p class="text-gray-700 text-justify">Bapak lan ibu nate njanjeni aku lan Mas Budi. Yen bijiku lan Mas Budi apik, bakal dijak rekreasi menyang Jakarta. Mula aku lan Mas Budi tansah sregep sinau saben dina. Titi wancine wis cedhak, trima raport banjur dileksanakake. Ibu sing mundhut rapote ing sekolahan. Alhamdulillah, bijiku lan bijine Mas Budi apik-apik. Ibu banjur ngendikan, "Bijimu lan Mas Budi apik-apik, Ndhuk." Aku nyuwun pirsa marang ibu, "Waaah.... Menawi mekaten siyos rekreasi dhateng Dufan nggih Bu?" Ibu ngendika, "Iya Ndhuk.... Mengko Ibu takrembugan dhisik karo Bapak. Kepeneran suk wulan Juli, bulikmu ing Jakarta uga duwe gawe. Bulikmu rencana arep mantu putrine sing mbarep." Aku nyela nyuwun pirsa marang ibu, "Lho.... Mbak Linda badhe nikahan nggih, Bu...?" "Iya Ndhuk.... Wingi bulikmu wis ngabari liwat pesen saka HP." Wis teka titi wancine aku lan kulawargaku wisata menyang Dufan. Aku menyang Dufan sawise adicara resepsi nikahane Mbak Linda. Swasana ing Dufan beda banget karo papan wisata ing Jawa Timur. Wahana permainane luwih jangkep lan menantang, kayata: Halilintar, Niagara-Gara, Tornado, Kicir-Kicir, Istana Boneka, Kora-Kora, Bianglala, Ontang-Anting, Alap-Alap, Turangga-rangga, Pontang-Panting, Rango-Rango, Gajah Bledug, Perang Bintang, Arung Jeram, Baku Toki, Rajawali, Rumah Kaca, Poci-Poci, Burung Tempur, Turbo Tour, Piring Oleng, lan sapanunggalane. Ana sawijine wahana sing kebak tantangan lan gawe histeris. Yaiku numpak Roller Coaster ing Wahana Halilintar. Lintasan Roller Coaster ing Wahana Halilintar pancen medeni. Lintasane ana sing nukik tajem, munggah-mudhun, molak-malik. Aku mung bisa jerit-jerit nalika numpak wahana iki. Tarkadhang kaya diuncalake, mudhun, nukik kanthi kecepatan tinggi. Aku bengak-bengok nyuwun mandheg bae, nanging ora bisa. "Mandheg Pak.... Kapok Pak.... Sampun Pak.... Mudhun Pak...!" Aku bengak-bengok nyuwun mungkasi lan mundhun. Nanging Roller Coaster tetep mlayu kenceng. Sawise mudhun saka Roller Coaster aku mutah-mutah. Rasane sirahku mumet lan panganan ing jero wetengku metu kabeh. Aku wis kapok numpak Roller Coaster ing wahana Halilintar. Sawise kadadeyan iku aku kapok numpak Roller Coaster.</p>
+                </div>
+                <div class="mt-6">
+                    <h4 class="font-semibold text-lg text-center mb-4">Pitakonan:</h4>
+                    <div class="space-y-3">
+                        <div class="rounded-lg question-btn">
+                            <button onclick="toggleAnswer('answer1')" class="w-full text-left p-4 font-semibold text-gray-800">1. Aku lan Mas Budi rekreasi menyang endi? 👇</button>
+                            <p id="answer1" class="hidden px-4 pb-4 text-green-700 answer-text">Wangsulan: Aku lan Mas Budi rekreasi menyang Dufan.</p>
+                        </div>
+                        <div class="rounded-lg question-btn">
+                            <button onclick="toggleAnswer('answer2')" class="w-full text-left p-4 font-semibold text-gray-800">2. Sapa sing mundhut rapote leni ing sekolahmu? 👇</button>
+                            <p id="answer2" class="hidden px-4 pb-4 text-green-700 answer-text">Wangsulan: Ibu sing mundhut rapote ing sekolah.</p>
+                        </div>
+                        <div class="rounded-lg question-btn">
+                            <button onclick="toggleAnswer('answer3')" class="w-full text-left p-4 font-semibold text-gray-800">3. Apa sebab e aku lan Mas Budi sida dijak rekreasi menyang Dufan? 👇</button>
+                            <p id="answer3" class="hidden px-4 pb-4 text-green-700 answer-text">Wangsulan: Sebabe bijiku lan bijine Mas Budi apik-apik.</p>
+                        </div>
+                        <div class="rounded-lg question-btn">
+                            <button onclick="toggleAnswer('answer4')" class="w-full text-left p-4 font-semibold text-gray-800">4. Wahana permainan apa bae sing kebak tantangan lan medeni ing Dufan? 👇</button>
+                            <p id="answer4" class="hidden px-4 pb-4 text-green-700 answer-text">Wangsulan: Wahana sing kebak tantangan yaiku Halilintar, Niagara-gara, Tornado, Kicir-Kicir, Kora-Kora, lan Ontang-Anting.</p>
+                        </div>
+                        <div class="rounded-lg question-btn">
+                            <button onclick="toggleAnswer('answer5')" class="w-full text-left p-4 font-semibold text-gray-800">5. Wahana permainan apa sing gawe aku histeris lan mutah-mutah? 👇</button>
+                            <p id="answer5" class="hidden px-4 pb-4 text-green-700 answer-text">Wangsulan: Wahana sing gawe histeris yaiku Roller Coaster ing Wahana Halilintar.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tembung" class="mb-12 scroll-mt-24">
+            <h2 class="text-3xl font-bold text-teal-700 mb-4 text-center">📚 Sinau Tembung</h2>
+            <p class="text-center mb-6 text-lg bg-teal-50 p-4 rounded-lg">Ing Basa Jawa, ana tingkatan basa. Ayo sinau bareng!</p>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="card bg-gray-100 p-6 rounded-xl border border-gray-300 text-center shadow-lg">
+                    <h3 class="font-bold text-xl text-gray-800 mb-3">Ngoko Lugu 😊</h3>
+                    <p class="mb-4 text-gray-600">Kanggo ngomong karo kanca sebaya utawa sing luwih enom.</p>
+                    <div class="bg-white p-3 rounded-lg text-left text-sm space-y-1 border border-gray-200">
+                        <p><strong>Conto:</strong></p>
+                        <p>• Aku mangan.</p>
+                        <p>• Kowe turu.</p>
+                    </div>
+                </div>
+                <div class="card bg-gray-100 p-6 rounded-xl border border-gray-300 text-center shadow-lg">
+                    <h3 class="font-bold text-xl text-gray-800 mb-3">Krama Lugu 😉</h3>
+                    <p class="mb-4 text-gray-600">Luwih alus, kanggo wong sing luwih tuwa utawa durung kenal.</p>
+                    <div class="bg-white p-3 rounded-lg text-left text-sm space-y-1 border border-gray-200">
+                        <p><strong>Conto:</strong></p>
+                        <p>• Kula nedha.</p>
+                        <p>• Sampeyan tilem.</p>
+                    </div>
+                </div>
+                <div class="card bg-gray-100 p-6 rounded-xl border border-gray-300 text-center shadow-lg">
+                    <h3 class="font-bold text-xl text-gray-800 mb-3">Krama Alus 🙏</h3>
+                    <p class="mb-4 text-gray-600">Paling alus, kanggo ngurmati wong sing luwih tuwa banget.</p>
+                    <div class="bg-white p-3 rounded-lg text-left text-sm space-y-1 border border-gray-200">
+                        <p><strong>Conto:</strong></p>
+                        <p>• Kula dhahar.</p>
+                        <p>• Panjenengan sare.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card bg-white p-6 rounded-xl border border-amber-300 mt-8 shadow-lg">
+                 <h3 class="font-bold text-xl text-amber-800 mb-3 text-center">Conto Owah-owahan Ukara</h3>
+                 <table class="w-full text-center border-collapse rounded-xl overflow-hidden">
+                    <thead>
+                        <tr class="bg-amber-200 text-amber-900">
+                            <th class="border p-2">Ngoko Lugu</th>
+                            <th class="border p-2">Krama Lugu</th>
+                            <th class="border p-2">Krama Alus</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="border p-2">Aku tuku buku.</td>
+                            <td class="border p-2">Kula tumbas buku.</td>
+                            <td class="border p-2">Kula mundhut buku.</td>
+                        </tr>
+                        <tr class="bg-amber-100">
+                            <td class="border p-2">Kowe teka jam pira?</td>
+                            <td class="border p-2">Sampeyan dugi jam pinten?</td>
+                            <td class="border p-2">Panjenengan rawuh jam pinten?</td>
+                        </tr>
+                         <tr>
+                            <td class="border p-2">Adikku mulih.</td>
+                            <td class="border p-2">Adhik kula wangsul.</td>
+                            <td class="border p-2">Rayi kula wangsul.</td>
+                        </tr>
+                    </tbody>
+                 </table>
+            </div>
+        </section>
+
+        <section id="gladhen" class="scroll-mt-24">
+            <h2 class="text-3xl font-bold text-rose-700 mb-4 text-center">✏️ Gladhen (Latihan)</h2>
+            <p class="text-center mb-6 text-lg bg-rose-50 p-4 rounded-lg">Ayo latihan ngowahi ukara saka Ngoko Lugu dadi Krama Lugu lan Krama Alus!</p>
+            <div class="space-y-6">
+                <!-- Soal 1 -->
+                <div class="card bg-white p-6 rounded-xl border border-rose-200 shadow-lg">
+                    <p class="mb-2 text-lg">1. <span class="font-bold text-rose-600">Ngoko Lugu:</span> Aku <span class="font-bold text-rose-600">mangan</span> sega.</p>
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-4 mt-4">
+                        <div class="w-full">
+                            <label class="block text-sm font-medium mb-1">Krama Lugu:</label>
+                            <input id="q1_lugu_input" type="text" class="w-full border-2 border-gray-300 rounded-lg p-2 focus:border-rose-500 focus:ring-rose-500" placeholder="Tulisen ing kene...">
+                        </div>
+                        <div class="w-full">
+                            <label class="block text-sm font-medium mb-1">Krama Alus:</label>
+                            <input id="q1_alus_input" type="text" class="w-full border-2 border-gray-300 rounded-lg p-2 focus:border-rose-500 focus:ring-rose-500" placeholder="Tulisen ing kene...">
+                        </div>
+                    </div>
+                    <div class="flex justify-center mt-4">
+                        <button onclick="checkAnswer(1, 'nedha', 'dhahar')" class="bg-rose-500 text-white font-semibold py-2 px-6 rounded-lg hover:bg-rose-600">Priksa</button>
+                    </div>
+                    <p id="q1_feedback" class="feedback opacity-0 mt-2 font-semibold text-center"></p>
+                </div>
+
+                <!-- Soal 2 -->
+                <div class="card bg-white p-6 rounded-xl border border-rose-200 shadow-lg">
+                    <p class="mb-2 text-lg">2. <span class="font-bold text-rose-600">Ngoko Lugu:</span> Ibu <span class="font-bold text-rose-600">lunga</span> menyang pasar.</p>
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-4 mt-4">
+                        <div class="w-full">
+                            <label class="block text-sm font-medium mb-1">Krama Lugu:</label>
+                            <input id="q2_lugu_input" type="text" class="w-full border-2 border-gray-300 rounded-lg p-2 focus:border-rose-500 focus:ring-rose-500" placeholder="Tulisen ing kene...">
+                        </div>
+                        <div class="w-full">
+                            <label class="block text-sm font-medium mb-1">Krama Alus:</label>
+                            <input id="q2_alus_input" type="text" class="w-full border-2 border-gray-300 rounded-lg p-2 focus:border-rose-500 focus:ring-rose-500" placeholder="Tulisen ing kene...">
+                        </div>
+                    </div>
+                    <div class="flex justify-center mt-4">
+                        <button onclick="checkAnswer(2, 'kesah', 'tindak')" class="bg-rose-500 text-white font-semibold py-2 px-6 rounded-lg hover:bg-rose-600">Priksa</button>
+                    </div>
+                    <p id="q2_feedback" class="feedback opacity-0 mt-2 font-semibold text-center"></p>
+                </div>
+                
+                <!-- Soal 3 -->
+                <div class="card bg-white p-6 rounded-xl border border-rose-200 shadow-lg">
+                    <p class="mb-2 text-lg">3. <span class="font-bold text-rose-600">Ngoko Lugu:</span> Aku <span class="font-bold text-rose-600">ndeleng</span> TV.</p>
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-4 mt-4">
+                        <div class="w-full">
+                            <label class="block text-sm font-medium mb-1">Krama Lugu:</label>
+                            <input id="q3_lugu_input" type="text" class="w-full border-2 border-gray-300 rounded-lg p-2 focus:border-rose-500 focus:ring-rose-500" placeholder="Tulisen ing kene...">
+                        </div>
+                        <div class="w-full">
+                            <label class="block text-sm font-medium mb-1">Krama Alus:</label>
+                            <input id="q3_alus_input" type="text" class="w-full border-2 border-gray-300 rounded-lg p-2 focus:border-rose-500 focus:ring-rose-500" placeholder="Tulisen ing kene...">
+                        </div>
+                    </div>
+                    <div class="flex justify-center mt-4">
+                        <button onclick="checkAnswer(3, 'ningali', 'mirsani')" class="bg-rose-500 text-white font-semibold py-2 px-6 rounded-lg hover:bg-rose-600">Priksa</button>
+                    </div>
+                    <p id="q3_feedback" class="feedback opacity-0 mt-2 font-semibold text-center"></p>
+                </div>
+                
+                <!-- Soal 4 -->
+                <div class="card bg-white p-6 rounded-xl border border-rose-200 shadow-lg">
+                    <p class="mb-2 text-lg">4. <span class="font-bold text-rose-600">Ngoko Lugu:</span> Simbah <span class="font-bold text-rose-600">krungu</span> swara radio.</p>
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-4 mt-4">
+                        <div class="w-full">
+                            <label class="block text-sm font-medium mb-1">Krama Lugu:</label>
+                            <input id="q4_lugu_input" type="text" class="w-full border-2 border-gray-300 rounded-lg p-2 focus:border-rose-500 focus:ring-rose-500" placeholder="Tulisen ing kene...">
+                        </div>
+                        <div class="w-full">
+                            <label class="block text-sm font-medium mb-1">Krama Alus:</label>
+                            <input id="q4_alus_input" type="text" class="w-full border-2 border-gray-300 rounded-lg p-2 focus:border-rose-500 focus:ring-rose-500" placeholder="Tulisen ing kene...">
+                        </div>
+                    </div>
+                    <div class="flex justify-center mt-4">
+                        <button onclick="checkAnswer(4, 'mireng', 'midhanget')" class="bg-rose-500 text-white font-semibold py-2 px-6 rounded-lg hover:bg-rose-600">Priksa</button>
+                    </div>
+                    <p id="q4_feedback" class="feedback opacity-0 mt-2 font-semibold text-center"></p>
+                </div>
+                
+                <!-- Soal 5 -->
+                <div class="card bg-white p-6 rounded-xl border border-rose-200 shadow-lg">
+                    <p class="mb-2 text-lg">5. <span class="font-bold text-rose-600">Ngoko Lugu:</span> Bapak <span class="font-bold text-rose-600">tuku</span> buku.</p>
+                    <div class="flex flex-col md:flex-row items-center justify-between gap-4 mt-4">
+                        <div class="w-full">
+                            <label class="block text-sm font-medium mb-1">Krama Lugu:</label>
+                            <input id="q5_lugu_input" type="text" class="w-full border-2 border-gray-300 rounded-lg p-2 focus:border-rose-500 focus:ring-rose-500" placeholder="Tulisen ing kene...">
+                        </div>
+                        <div class="w-full">
+                            <label class="block text-sm font-medium mb-1">Krama Alus:</label>
+                            <input id="q5_alus_input" type="text" class="w-full border-2 border-gray-300 rounded-lg p-2 focus:border-rose-500 focus:ring-rose-500" placeholder="Tulisen ing kene...">
+                        </div>
+                    </div>
+                    <div class="flex justify-center mt-4">
+                        <button onclick="checkAnswer(5, 'tumbas', 'mundhut')" class="bg-rose-500 text-white font-semibold py-2 px-6 rounded-lg hover:bg-rose-600">Priksa</button>
+                    </div>
+                    <p id="q5_feedback" class="feedback opacity-0 mt-2 font-semibold text-center"></p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-amber-100 text-amber-800 text-center py-6 mt-12">
+        <p class="font-semibold">Pinter kabeh! Terus sinau Basa Jawa ya!</p>
+        <p>&copy; 2025 - Kanggo Pasinaon</p>
+    </footer>
